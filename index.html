@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Next Wave | Creative Community</title>
+<meta name="description" content="Showcase. Connect. Get discovered. A home for emerging creatives.">
+<style>
+:root{--bg:#09080d;--panel:#15121d;--purple:#8b20dc;--purple2:#b45cff;--white:#f6f2fa;--muted:#bcb4c7;--line:#30263a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:5;background:#09080df2;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:15px 5%;gap:15px}
+.logo{font-weight:900;letter-spacing:.08em;line-height:1.05}.logo b{color:var(--purple2);font-size:25px;margin-right:8px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}nav a:hover,nav a.active{color:white}
+.btn{border:0;border-radius:30px;padding:11px 18px;background:var(--purple);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:transparent;border:1px solid #9c64c5}.btn.ghost{background:#21182b}
+main{max-width:1200px;margin:auto;padding:0 5%}.hero{min-height:390px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:55px 0;background:radial-gradient(ellipse at 75% 45%,#40125f 0%,#170e21 32%,transparent 67%)}
+.eyebrow{color:var(--purple2);font-weight:800;letter-spacing:.25em;font-size:13px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:14px 0}.hero h1 span{color:var(--purple2)}.hero p{max-width:510px;color:var(--muted);line-height:1.6}.hero-art{min-height:260px;border:1px solid #55316b;border-radius:28px;background:linear-gradient(140deg,#311044,#120d19 60%,#5d1c88);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:#ead9f8;font-size:clamp(24px,4vw,42px);font-weight:800}
+section{padding:38px 0}.section-head{text-align:center;margin-bottom:22px}.section-head h2{font-size:clamp(25px,4vw,36px);margin:0 0 8px}.section-head p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;min-height:125px}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:14px;line-height:1.5}.card .tag{color:var(--purple2);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0e0b13;color:white}.form{max-width:620px;margin:auto;display:grid;gap:12px}.form label{font-size:13px;color:var(--muted)}.form label input,.form label select,.form label textarea{display:block;margin-top:6px}.notice{padding:12px 15px;border-radius:10px;background:#20152a;color:#e5c9ff;border:1px solid #583477;margin:12px 0}.hidden{display:none!important}.profile{display:flex;gap:14px;align-items:center}.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#9c35e7,#311344);display:grid;place-items:center;font-weight:900;font-size:20px}.empty{padding:25px;text-align:center;border:1px dashed #594767;border-radius:15px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:28px 5%;color:var(--muted);text-align:center}
+@media(max-width:760px){header{align-items:flex-start;flex-wrap:wrap}nav{order:3;width:100%;gap:13px;font-size:13px}.hero{grid-template-columns:1fr;padding:38px 0}.hero-art{min-height:160px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.btn{padding:10px 14px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="#home"><b>∿</b> THE<br>&nbsp;&nbsp; NEXT WAVE</a>
+ <nav><a href="#home" class="active">Home</a><a href="#creatives">Creatives</a><a href="#opportunities">Opportunities</a><a href="#events">Events</a><a href="#portfolio">Portfolio</a></nav>
+ <div class="row"><button class="btn secondary" id="loginOpen">Join / Login</button><button class="btn ghost hidden" id="logoutBtn">Log out</button></div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div><div class="eyebrow">THE NEXT WAVE</div><h1>Showcase. Connect.<br>Get <span>discovered.</span></h1><p>A creative community for talented individuals to showcase their work, find opportunities and grow together.</p><div class="row" style="justify-content:flex-start"><a class="btn" href="#creatives">Explore Creatives →</a><button class="btn secondary" id="heroJoin">Join the community</button></div></div>
+ <div class="hero-art">CREATIVITY<br>HAS A HOME<br>HERE.</div>
+</section>
+<section id="creatives"><div class="section-head"><div class="eyebrow">DISCOVER TALENT</div><h2>Explore Creative Categories</h2><p>Find people making things happen across different fields.</p></div>
+ <div class="grid" id="categoryGrid"></div>
+ <div class="row" style="margin-top:24px"><h2>Featured Creatives</h2><input id="searchCreative" class="field" style="max-width:300px" placeholder="Search by name, ID or skill"></div>
+ <div class="grid" id="creativeGrid"></div>
+</section>
+<section id="opportunities"><div class="section-head"><div class="eyebrow">MAKE YOUR NEXT MOVE</div><h2>Opportunities</h2><p>Discover calls, collaborations and openings.</p></div><div class="grid" id="opportunityGrid"></div></section>
+<section id="events"><div class="section-head"><div class="eyebrow">WHAT'S HAPPENING</div><h2>Upcoming Events</h2><p>Meet, learn, showcase and connect.</p></div><div class="grid" id="eventGrid"></div></section>
+<section id="portfolio"><div class="section-head"><div class="eyebrow">YOUR WORK, YOUR STORY</div><h2>Creative Portfolios</h2><p>Members can sign in to add a short bio and a link to their work. Full image uploads can be enabled after storage is connected.</p></div><div class="row" style="justify-content:center"><button class="btn" id="portfolioJoin">Create your profile</button></div></section>
+<section id="account" class="hidden"><div class="section-head"><h2 id="accountTitle">Your creative profile</h2><p>Update your details whenever you need to.</p></div><form class="form" id="profileForm">
+ <label>Full name<input class="field" name="full_name" required></label>
+ <label>Creative category<select class="field" name="category" required></select></label>
+ <label>Short bio<textarea class="field" name="bio" rows="3" placeholder="Tell people what you create"></textarea></label>
+ <label>Location<input class="field" name="location" placeholder="e.g. Owerri, Nigeria"></label>
+ <label>Portfolio or social link<input class="field" name="portfolio_url" type="url" placeholder="https://..."></label>
+ <button class="btn">Save profile</button><div id="profileMsg" class="muted"></div>
+ </form></section>
+<section id="admin" class="hidden"><div class="section-head"><div class="eyebrow">ADMIN AREA</div><h2>Manage The Next Wave</h2><p>Admin access is assigned securely in the database by the project owner.</p></div><div class="notice">This area becomes available to accounts assigned the admin role. You can approve or hide member profiles and publish events and opportunities after connecting the database.</div></section>
+</main>
+<footer><strong>THE NEXT WAVE</strong><p>Showcase. Connect. Get discovered.</p><small>© <span id="year"></span> The Next Wave</small></footer>
+
+<div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000c;z-index:10;display:grid;place-items:center;padding:18px">
+ <div class="card" style="width:min(100%,440px);background:#15121d"><div class="row"><h2 id="authTitle">Join The Next Wave</h2><button class="btn ghost" id="closeAuth">✕</button></div>
+ <p class="muted" id="authHint">Create an account or log in to manage your creative profile.</p>
+ <form class="form" id="authForm"><label>Email<input class="field" name="email" type="email" required></label><label>Password<input class="field" name="password" type="password" minlength="8" required></label><button class="btn" id="authSubmit">Create account</button></form>
+ <p id="authMsg" class="muted"></p><button class="btn secondary" id="switchAuth">I already have an account</button></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const CATEGORIES=["Models","Fashion Designers","Photographers","Makeup Artists","Graphic Designers","Musicians","Writers","Content Creators"];
+const DEMO_CREATIVES=[
+ {full_name:"Your name could be here",creative_id:"NX001",category:"Models",bio:"Create a member profile to introduce your work.",location:"Nigeria",portfolio_url:""},
+ {full_name:"Showcase your work",creative_id:"NX002",category:"Photographers",bio:"Connect with creatives and collaborators.",location:"Nigeria",portfolio_url:""},
+ {full_name:"Build your portfolio",creative_id:"NX003",category:"Fashion Designers",bio:"Your creative journey deserves to be seen.",location:"Nigeria",portfolio_url:""}
+];
+const $=s=>document.querySelector(s); let sb=null, user=null, signupMode=true, config=null;
+$("#year").textContent=new Date().getFullYear();
+function renderCategories(){ $("#categoryGrid").innerHTML=CATEGORIES.map((c,i)=>`<article class="card"><div class="tag">0${i+1} / CREATIVE FIELD</div><h3>${c}</h3><p>Discover and connect with ${c.toLowerCase()} in the community.</p><a class="muted" href="#creativeGrid" data-cat="${c}">Explore →</a></article>`).join("");}
+function renderCreatives(items=DEMO_CREATIVES){const q=$("#searchCreative").value.toLowerCase();let list=items.filter(x=>[x.full_name,x.creative_id,x.category,x.bio].join(" ").toLowerCase().includes(q));$("#creativeGrid").innerHTML=list.length?list.map(x=>`<article class="card"><div class="profile"><div class="avatar">${(x.full_name||"N").slice(0,1).toUpperCase()}</div><div><h3>${esc(x.full_name)}</h3><div class="tag">${esc(x.category||"Creative")} · ${esc(x.creative_id||"ID pending")}</div></div></div><p>${esc(x.bio||"")}</p><p>${esc(x.location||"")}</p>${x.portfolio_url?`<a class="btn secondary" target="_blank" rel="noopener" href="${safeUrl(x.portfolio_url)}">View portfolio ↗</a>`:""}</article>`).join(""):'<div class="empty">No profiles match that search yet.</div>';}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeUrl(v){try{let u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
+function demoCards(id, title, desc){$(id).innerHTML=`<article class="card"><div class="tag">THE NEXT WAVE</div><h3>${title}</h3><p>${desc}</p></article><article class="card"><div class="tag">COMING SOON</div><h3>More updates soon</h3><p>New listings will appear here as the community grows.</p></article>`;}
+renderCategories();renderCreatives();demoCards("#opportunityGrid","Creative opportunities","Calls for models, designers, photographers and collaborators will be listed here.");demoCards("#eventGrid","Community events","Workshops, showcases, networking and Next Wave events will be announced here.");
+$("#searchCreative").addEventListener("input",()=>renderCreatives(window.memberProfiles||DEMO_CREATIVES));
+document.querySelectorAll("[data-cat]").forEach(a=>a.addEventListener("click",()=>{ $("#searchCreative").value=a.dataset.cat;renderCreatives(window.memberProfiles||DEMO_CREATIVES);}));
+function openAuth(){ $("#authModal").classList.remove("hidden"); }function closeAuth(){ $("#authModal").classList.add("hidden");}
+$("#loginOpen").onclick=$("#heroJoin").onclick=$("#portfolioJoin").onclick=openAuth;$("#closeAuth").onclick=closeAuth;
+$("#switchAuth").onclick=()=>{signupMode=!signupMode;$("#authTitle").textContent=signupMode?"Join The Next Wave":"Welcome back";$("#authSubmit").textContent=signupMode?"Create account":"Log in";$("#switchAuth").textContent=signupMode?"I already have an account":"Create a new account";$("#authMsg").textContent="";};
+$("#authForm").addEventListener("submit",async e=>{e.preventDefault();if(!sb){$("#authMsg").textContent="Connect your Supabase project first. Follow SETUP.md in the download.";return;}let f=new FormData(e.target),email=f.get("email"),password=f.get("password");let r=signupMode?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});$("#authMsg").textContent=r.error?r.error.message:(signupMode?"Check your email to confirm your account.":"You are logged in.");if(!r.error){user=r.data.user;await refresh();if(user)closeAuth();}});
+function setCategoryOptions(){let s=$('#profileForm select[name=category]');s.innerHTML='<option value="">Choose a category</option>'+CATEGORIES.map(c=>`<option>${c}</option>`).join("");}setCategoryOptions();
+async function refresh(){if(!sb)return;let {data}=await sb.auth.getSession();user=data.session?.user||null;$("#loginOpen").classList.toggle("hidden",!!user);$("#logoutBtn").classList.toggle("hidden",!user);$("#account").classList.toggle("hidden",!user);if(user){let {data:p}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();if(p){for(let [k,v] of Object.entries(p))if($("#profileForm").elements[k])$("#profileForm").elements[k].value=v||"";}loadProfiles();}}
+async function loadProfiles(){let {data,error}=await sb.from("profiles").select("full_name,creative_id,category,bio,location,portfolio_url").eq("is_approved",true).order("created_at",{ascending:false});if(!error){window.memberProfiles=data||[];renderCreatives(window.memberProfiles);}}
+$("#logoutBtn").onclick=async()=>{await sb.auth.signOut();user=null;refresh();};
+$("#profileForm").addEventListener("submit",async e=>{e.preventDefault();if(!sb||!user)return;let o=Object.fromEntries(new FormData(e.target));let r=await sb.from("profiles").upsert({id:user.id,email:user.email,...o},{onConflict:"id"});$("#profileMsg").textContent=r.error?r.error.message:"Profile saved. It may appear publicly after admin approval.";});
+async function boot(){try{let r=await fetch("./config.json");config=await r.json();if(config.supabaseUrl&&config.supabaseAnonKey&&!config.supabaseUrl.includes("YOUR_")){sb=window.supabase.createClient(config.supabaseUrl,config.supabaseAnonKey);sb.auth.onAuthStateChange(()=>refresh());await refresh();}}catch(e){}}
+boot();
+</script>
+</body></html>
