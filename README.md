@@ -1,30 +1,21 @@
-# The Next Wave — editable website starter
+# The Next Wave — website starter
 
-This is a mobile-friendly website starter with:
-- Home page, creative categories, search, opportunities/events placeholders
-- Email/password sign-up and login when connected to Supabase
-- Member profile editing
-- Public display of approved creative profiles
-- Purple / black / off-white styling
+This is a mobile-friendly static HTML website starter with:
+- Home page, creative categories and search
+- Opportunities and events placeholder sections
+- Supabase email/password sign-up and login (after configuration)
+- Member profile editing and approved public profile display
 
-## Important
-The download is website source code, not a live published website yet. It needs a Supabase project (database + authentication) and web hosting. No passwords or secret keys are included.
+## Files
+- `index.html` — website
+- `config.example.json` — template only
+- `config.json` — your private project configuration; create this from the example and keep it beside index.html
+- `schema.sql` — initial database setup reference
+- `netlify.toml` — tells Netlify this is a plain static site, not a Hugo or Next.js app
 
-## Setup (one-time)
-1. Create a Supabase project at https://supabase.com.
-2. In Supabase, open **SQL Editor**, paste `schema.sql`, and run it.
-3. Open **Project Settings → API**. Copy the Project URL and the `anon` / publishable key.
-4. In this folder, duplicate `config.example.json` and rename the copy to `config.json`. Put the URL and anon key into it.
-5. Upload the folder to a static host such as Netlify or Cloudflare Pages. Keep `index.html` and `config.json` in the published root.
-6. Open the website URL and test account creation. Supabase email confirmation may need to be completed.
-7. When a creative registers, review their profile in Supabase → Table Editor → profiles. Set `is_approved` to `true` to show it publicly. Assign a unique `creative_id` such as NX001.
-
-## Editing
-- Website wording, categories and colours are in `index.html`.
-- Members can edit their own profile after signing in.
-- Admin approvals are managed in the Supabase dashboard for this first version.
-- Events and opportunities are currently display placeholders; a later version can add admin forms for publishing them.
-- Image upload/storage is not enabled in this first version; members can add a portfolio link.
-
-## Safety
-Only use the Supabase anon/publishable key in `config.json`. Never put a Supabase `service_role` key in browser code. Keep database row-level security enabled.
+## Important setup notes
+1. Keep `index.html`, `config.json`, and `netlify.toml` together in the published root.
+2. `config.json` must contain your Supabase Project URL and the browser-safe Publishable/anon key only.
+3. Never put a Supabase Secret or service_role key in the website.
+4. Do not rerun `schema.sql` if your `profiles` table and policies have already been created.
+5. The first version supports member sign-up/login, profile editing, and display of approved profiles. Admin approvals are done in Supabase for now. Events/opportunities are placeholders, and portfolio image upload is not yet implemented.
